@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First Web Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="wrapper">
+        <!-- Same Navigation For All Pages -->
+        <nav class="navbar-custom">
+            <div class="nav-brand">Alif 'Imran</div>
+            <div class="nav-links">
+                <a href="my_first_page.html" class="active">Hobbies</a>
+                <a href="profile.html">About Myself</a>
+                <a href="responsive_cards.html">Responsive</a>
+            </div>
+        </nav>
+		
+        <!-- Live Clock -->
+        <div class="live-clock-bar">
+            <div id="jam-live"></div>
+        </div>
+
+        <header>
+            <h1>My First Web Page</h1>
+
+            <!-- Bullet List: HTML, CSS, and JavaScript -->
+            <ul class="tech-list">
+                <li><strong>HTML:</strong> Builds the webpage structure.</li>
+                <li><strong>CSS:</strong> Styles the visual layout.</li>
+                <li><strong>JavaScript:</strong> Adds interactive dynamic features.</li>
+            </ul>
+
+            <p class="intro">My favorite hobbies are spending my free time doing activities that relax my mind and build creativity, such as photography and listening to music.</p>
+            
+            <div class="quote-box">
+                <p id="quote-text">"Hobbies are the best way to discover yourself."</p>
+                <button id="quote-btn" class="btn-custom" onclick="changeQuote()">Change Quote</button>
+            </div>
+        </header>
+
+        <!-- Hobby List (2 Hobbies Only) -->
+        <main class="grid">
+            <article class="box" onclick="openInfo('Photography', 'I love taking photos of sunset landscapes and street life. It trains patience to wait for the exact right moment and lighting.')">
+                <span class="num">01</span>
+                <h2>Photography</h2>
+                <p>Seeing the beauty in the small corners of everyday life through a camera lens.</p>
+                <span class="hint">Click to read more &rarr;</span>
+            </article>
+
+            <article class="box" onclick="openInfo('Listening to Music', 'Listening to music helps relax the mind, reduce stress, and bring fresh energy whether resting or finishing assignments.')">
+                <span class="num">02</span>
+                <h2>Listening to Music</h2>
+                <p>Enjoying various genres of music in my free time to calm my mind and restore energy.</p>
+                <span class="hint">Click to read more &rarr;</span>
+            </article>
+        </main>
+		
+        <section>
+            <div class="task-image-center">
+                <img src="cat.avif" alt="Picture of a cute cat" class="cat-img">
+            </div>
+
+            <div class="link-group link-group-center">
+                <a href="https://share.google/44v6riJjb3ksvNYdA" target="_blank" class="btn-custom">Visit Google</a>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; <span id="tahun"></span> &mdash; Copyright &copy; Alif'ImranAzahari. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Popup Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span id="close-btn" class="close">&times;</span>
+            <h2 id="modal-title">Hobby Title</h2>
+            <p id="modal-desc">Further description goes here.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

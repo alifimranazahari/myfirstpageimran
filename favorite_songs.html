@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Top 5 Favorite Songs - Alif'Imran</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="wrapper">
+        <!-- Same Navigation For All Pages -->
+        <nav class="navbar-custom">
+            <div class="nav-brand">Alif 'Imran</div>
+            <div class="nav-links">
+                <a href="my_first_page.html">Hobbies</a>
+                <a href="profile.html">About Myself</a>
+                <a href="responsive_cards.html" class="active">Responsive</a>
+            </div>
+        </nav>
+
+        <!-- Live Clock -->
+        <div class="live-clock-bar">
+            <div id="jam-live"></div>
+        </div>
+
+        <header>
+            <p class="tag">MUSIC COLLECTION</p>
+            <h1>My Top 5 Favorite Songs</h1>
+            <p class="intro">My top five tracks that I love listening to when relaxing, studying, or finding inspiration.</p>
+        </header>
+
+        <!-- Now Playing Banner (JavaScript) -->
+        <div id="now-playing-bar" class="now-playing-bar">
+            <span>&#9835; Now Playing:</span>
+            <strong id="now-playing-title">Click "Play" on any song below</strong>
+        </div>
+
+        <!-- Song List -->
+        <section class="content-card">
+            <h2>Top 5 Playlist</h2>
+
+            <table class="skill-table" id="song-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Song Title</th>
+                        <th>Artist</th>
+                        <th>Listen</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Pinta</td>
+                        <td>Ernie Zakri</td>
+                        <td>
+                            <a href="https://open.spotify.com/track/4px0J9gnerS8ecx1mMYO5G?si=1812cd3cda5c4df7" target="_blank" class="btn-custom btn-sm" onclick="setNowPlaying('Pinta - Ernie Zakri', this)">Play</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Welcome To The Black Parade</td>
+                        <td>My Chemical Romance</td>
+                        <td>
+                            <a href="https://open.spotify.com/track/5wQnmLuC1W7ATsArWACrgW?si=95258b4b17de4de6" target="_blank" class="btn-custom btn-sm" onclick="setNowPlaying('Song Title 2 - Artist Name 2', this)">Play</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Baby Angel</td>
+                        <td>Nayeon</td>
+                        <td>
+                            <a href="https://open.spotify.com/track/5iaJ57VdY5qxFh8slxBkfp?si=0c5812409e674b21" target="_blank" class="btn-custom btn-sm" onclick="setNowPlaying('Song Title 3 - Artist Name 3', this)">Play</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Mengenangmu</td>
+                        <td>Kerispatih</td>
+                        <td>
+                            <a href="https://open.spotify.com/track/6l9L0ssWzD5XI1aJgVFpaS?si=4b809b003fb34744" target="_blank" class="btn-custom btn-sm" onclick="setNowPlaying('Song Title 4 - Artist Name 4', this)">Play</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Tak Adil</td>
+                        <td>Aisha Retno</td>
+                        <td>
+                            <a href="https://open.spotify.com/track/71RXKBoFWiQu4v2o1geh1V?si=b2bd9489ccb946ea" target="_blank" class="btn-custom btn-sm" onclick="setNowPlaying('Song Title 5 - Artist Name 5', this)">Play</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <div class="link-group link-group-center" style="margin-bottom: 30px;">
+            <a href="responsive_cards.html" class="btn-custom">&larr; Back to Responsive Cards</a>
+        </div>
+
+        <footer>
+            <p>&copy; <span id="tahun"></span> &mdash; Copyright &copy; Alif'ImranAzahari. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
