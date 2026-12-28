@@ -9,11 +9,11 @@
 <body>
 
     <div class="wrapper">
-        <!-- Navigation Bar -->
+        <!-- Navigation Bar (active dikawal automatik oleh script.js) -->
         <nav class="navbar-custom">
             <div class="nav-brand">Alif 'Imran</div>
             <div class="nav-links">
-                <a href="index.html" class="active">Home</a>
+                <a href="index.html">Home</a>
                 <a href="my_first_page.html">Hobbies</a>
                 <a href="profile.html">About Myself</a>
                 <a href="responsive_cards.html">Responsive</a>
@@ -35,25 +35,25 @@
 
         <!-- Grid Kad Navigasi Pantas -->
         <section class="grid">
-            <div class="box" 
+            <div class="box" onclick="window.location.href='my_first_page.html'">
                 <span class="num">01</span>
                 <h2>Hobbies</h2>
                 <p>Explore the things I enjoy doing in my free time to relax and stay creative.</p>
             </div>
 
-            <div class="box"
+            <div class="box" onclick="window.location.href='profile.html'">
                 <span class="num">02</span>
                 <h2>About Myself</h2>
                 <p>Learn more about my background, interests, and skills in HTML, CSS, and JavaScript.</p>
             </div>
 
-            <div class="box"
-			     <span class="num">03</span>
+            <div class="box" onclick="window.location.href='responsive_cards.html'">
+                <span class="num">03</span>
                 <h2>Responsive Cards</h2>
                 <p>Check out my Bootstrap cards, photography, contact links, and feedback form.</p>
             </div>
 
-            <div class="box"
+            <div class="box" onclick="window.location.href='favorite_songs.html'">
                 <span class="num">04</span>
                 <h2>Favorite Songs</h2>
                 <p>Listen to my top 5 playlist featuring tracks I love while studying or relaxing.</p>

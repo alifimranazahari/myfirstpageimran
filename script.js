@@ -145,10 +145,11 @@ if (yearEl) {
 }
 
 // 6. Auto-highlight Active Navigation Link
-const currentPage = window.location.pathname.split('/').pop() || 'my_first_page.html';
+const currentPage = window.location.pathname.split('/').pop() || 'index.html';
 const navLinks = document.querySelectorAll('.nav-links a');
 
 navLinks.forEach(function (link) {
+    link.classList.remove('active');
     if (link.getAttribute('href') === currentPage) {
         link.classList.add('active');
     }
