@@ -42,19 +42,47 @@ if (closeBtn && modal) {
             modal.style.display = 'none';
         }
     });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.style.display === 'flex') {
+            modal.style.display = 'none';
+        }
+    });
 }
 
 // 3. Feedback System (Public User Can Add & Delete - Saved in localStorage)
 const feedbackForm = document.getElementById('feedback-form');
 const feedbackList = document.getElementById('feedback-list');
 
+function loadFeedbackList() {
+    try {
+        const parsed = JSON.parse(localStorage.getItem('senaraiFeedback'));
+        return Array.isArray(parsed) ? parsed : [];
+    } catch (err) {
+        return [];
+    }
+}
+
+function saveFeedbackList(list) {
+    try {
+        localStorage.setItem('senaraiFeedback', JSON.stringify(list));
+    } catch (err) {
+        // Ignore storage quota/privacy errors
+    }
+}
+
 function renderFeedback() {
     if (!feedbackList) return;
-    const list = JSON.parse(localStorage.getItem('senaraiFeedback')) || [];
+    const list = loadFeedbackList();
     feedbackList.innerHTML = '';
 
     if (list.length === 0) {
-        feedbackList.innerHTML = '<p style="color:#7D8780; font-size:0.9rem;">No feedback yet.</p>';
+        const emptyEl = document.createElement('p');
+        emptyEl.className = 'empty-feedback';
+        emptyEl.style.color = 'var(--muted)';
+        emptyEl.style.fontSize = '0.9rem';
+        emptyEl.textContent = 'No feedback yet.';
+        feedbackList.appendChild(emptyEl);
         return;
     }
 
@@ -77,9 +105,9 @@ function renderFeedback() {
         deleteBtn.textContent = 'Delete';
 
         deleteBtn.addEventListener('click', function () {
-            const currentList = JSON.parse(localStorage.getItem('senaraiFeedback')) || [];
+            const currentList = loadFeedbackList();
             currentList.splice(index, 1);
-            localStorage.setItem('senaraiFeedback', JSON.stringify(currentList));
+            saveFeedbackList(currentList);
             renderFeedback();
         });
 
@@ -101,15 +129,19 @@ if (feedbackForm) {
 
     feedbackForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        const name = document.getElementById('fb-name').value.trim();
-        const message = document.getElementById('fb-message').value.trim();
+        const nameInput = document.getElementById('fb-name');
+        const msgInput = document.getElementById('fb-message');
+        if (!nameInput || !msgInput) return;
+
+        const name = nameInput.value.trim();
+        const message = msgInput.value.trim();
         if (!name || !message) return;
 
-        const list = JSON.parse(localStorage.getItem('senaraiFeedback')) || [];
+        const list = loadFeedbackList();
         const time = new Date().toLocaleString('en-MY');
         list.unshift({ name: name, message: message, time: time });
 
-        localStorage.setItem('senaraiFeedback', JSON.stringify(list));
+        saveFeedbackList(list);
         feedbackForm.reset();
         renderFeedback();
     });
@@ -149,10 +181,8 @@ const currentPage = window.location.pathname.split('/').pop() || 'index.html';
 const navLinks = document.querySelectorAll('.nav-links a');
 
 navLinks.forEach(function (link) {
-    link.classList.remove('active');
-    if (link.getAttribute('href') === currentPage) {
-        link.classList.add('active');
-    }
+    const href = (link.getAttribute('href') || '').split('/').pop();
+    link.classList.toggle('active', href === currentPage);
 });
 
 // 7. Favorite Songs: Now Playing Indicator
@@ -160,6 +190,12 @@ function setNowPlaying(songInfo, btn) {
     const titleEl = document.getElementById('now-playing-title');
     if (titleEl) {
         titleEl.textContent = songInfo;
+    }
+
+    try {
+        sessionStorage.setItem('nowPlayingSong', songInfo);
+    } catch (err) {
+        // Ignore storage errors
     }
 
     const rows = document.querySelectorAll('#song-table tbody tr');
@@ -172,3 +208,14 @@ function setNowPlaying(songInfo, btn) {
         if (row) row.classList.add('playing-row');
     }
 }
+
+(function restoreNowPlaying() {
+    const titleEl = document.getElementById('now-playing-title');
+    if (!titleEl) return;
+    try {
+        const savedSong = sessionStorage.getItem('nowPlayingSong');
+        if (savedSong) titleEl.textContent = savedSong;
+    } catch (err) {
+        // Ignore storage errors
+    }
+})();
